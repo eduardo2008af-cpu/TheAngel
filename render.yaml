@@ -6,8 +6,10 @@ services:
     name: swncde-relay
     runtime: docker
     dockerfilePath: ./Dockerfile
-    # Paid instance: the free one sleeps when idle, which drops the Mac's waiting connection.
-    plan: starter
+    # Free instance (user's choice): it sleeps after 15 min without traffic and takes up to
+    # a minute to wake. The Mac reconnects every few seconds after a drop, which wakes it again.
+    # Change to "starter" for an always-on paid instance.
+    plan: free
     # Pick the region closest to where you use swncde (oregon, ohio, virginia, frankfurt, singapore).
     region: virginia
     healthCheckPath: /health
