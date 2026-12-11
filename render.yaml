@@ -1,0 +1,14 @@
+# Render Blueprint for the swncde relay. In Render: New → Blueprint → pick this repo.
+# Render builds the Dockerfile, gives the service an https:// address (use it as wss://),
+# and redeploys on every push to the main branch.
+services:
+  - type: web
+    name: swncde-relay
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    # Paid instance: the free one sleeps when idle, which drops the Mac's waiting connection.
+    plan: starter
+    # Pick the region closest to where you use swncde (oregon, ohio, virginia, frankfurt, singapore).
+    region: virginia
+    healthCheckPath: /health
+    autoDeploy: true
